@@ -1,0 +1,9 @@
+[package]
+name = "keccak-selector"
+version = "0.1.0"
+edition = "2021"
+authors = ["onnar1"]
+description = "Compute Ethereum function selectors with a local Keccak-256 implementation."
+license = "MIT"
+
+[dependencies]
