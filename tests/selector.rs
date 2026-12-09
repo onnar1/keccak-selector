@@ -1,7 +1,7 @@
 #[path = "../src/lib.rs"]
 mod tool;
 
-use tool::{keccak::keccak256, normalize_signature, selector_bytes, selector_hex};
+use tool::{keccak::keccak256, normalize_signature, selector_bytes, selector_hex, SelectorError};
 
 #[test]
 fn empty_string_keccak_vector() {
@@ -27,6 +27,16 @@ fn whitespace_is_trimmed() {
         normalize_signature(" transfer( address, uint256 ) ").unwrap(),
         "transfer(address,uint256)"
     );
+}
+
+#[test]
+fn empty_parameter_is_rejected() {
+    assert_eq!(selector_hex("transfer(address,)"), Err(SelectorError::EmptyParameter));
+}
+
+#[test]
+fn invalid_name_is_rejected() {
+    assert_eq!(selector_hex("1transfer(address)"), Err(SelectorError::InvalidName));
 }
 
 fn hex(bytes: &[u8]) -> String {
